@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
 
 function App() {
@@ -11,48 +9,36 @@ function App() {
     let interval;
     if (running) {
       interval = setInterval(() => {
-        setTime((pervTime) => pervTime + 10);
+        setTime((prevTime) => prevTime + 10);
       }, 10);
-    } else if (!running) {
+    } else {
       clearInterval(interval);
     }
     return () => clearInterval(interval);
   }, [running]);
 
+  const minutes = String(Math.floor(time / 60000) % 60).padStart(2, "0");
+  const seconds = String(Math.floor(time / 1000) % 60).padStart(2, "0");
+  const centiseconds = String(Math.floor(time / 10) % 100).padStart(2, "0");
+
   return (
     <>
       <h1>Stopwatch</h1>
+
       <div className="time-box">
-        <span>{"0" + (Math.floor(time / 60000) % 60)}:</span>
-        <span>{"0" + (Math.floor(time / 1000) % 60)}:</span>
-        <span>{"0" + (Math.floor(time / 100) % 60)}</span>
+        <span>{minutes}:</span>
+        <span>{seconds}:</span>
+        <span>{centiseconds}</span>
       </div>
+
       <div className="buttons">
         {running ? (
-          <button
-            onClick={() => {
-              setRunning(false);
-            }}
-          >
-            Stop
-          </button>
+          <button onClick={() => setRunning(false)}>Stop</button>
         ) : (
-          <button
-            onClick={() => {
-              setRunning(true);
-            }}
-          >
-            Start
-          </button>
+          <button onClick={() => setRunning(true)}>Start</button>
         )}
 
-        <button
-          onClick={() => {
-            setTime(0);
-          }}
-        >
-          Rest
-        </button>
+        <button onClick={() => setTime(0)}>Reset</button>
       </div>
     </>
   );
