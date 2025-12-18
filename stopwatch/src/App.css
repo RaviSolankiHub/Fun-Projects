@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Reset garbage */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+/* Page layout */
+body {
+  background: #111;
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Title */
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: #00eaff;
+}
+
+/* Time Display */
+div:nth-of-type(1) {
+  font-size: 3rem;
+  font-weight: 500;
+  background: #222;
+  padding: 15px 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+  color: #00ff96;
+  border: 1px solid #333;
+  box-shadow: 0 0 10px rgba(0,255,150,0.2);
+}
+
+/* Buttons container */
+div:nth-of-type(2) {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* Buttons */
+button {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  border: 1px solid #444;
+}
+
+/* Hover + active feedback */
+button:hover {
+  background: #555;
+  transform: translateY(-2px);
+}
+
+button:active {
+  background: #666;
+  transform: translateY(0);
+}
+
+/* Start button color hint */
+button:first-of-type {
+  background: #006eff;
+  border-color: #0052bb;
+}
+
+button:first-of-type:hover {
+  background: #1a7eff;
+}
+
+/* Reset button danger hint */
+button:last-of-type {
+  background: #ff0033;
+  border-color: #b30024;
+}
+
+button:last-of-type:hover {
+  background: #ff1a4b;
+}
